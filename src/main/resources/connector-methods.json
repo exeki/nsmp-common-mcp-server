@@ -1,0 +1,532 @@
+﻿[
+    {
+        "method":  "getHost",
+        "parameters":  [
+
+                       ],
+        "types":  [
+
+                  ],
+        "description":  "Получить хост"
+    },
+    {
+        "method":  "create",
+        "parameters":  [
+                           "metaClassCode",
+                           "attributes"
+                       ],
+        "types":  [
+                      "String",
+                      "Map"
+                  ],
+        "description":  "Создание объекта (метод rest api \u0027create\u0027)"
+    },
+    {
+        "method":  "addFile",
+        "parameters":  [
+                           "targetObjectUuid",
+                           "file"
+                       ],
+        "types":  [
+                      "String",
+                      "File"
+                  ],
+        "description":  "Добавление файла к объекту (метод rest api \u0027add-file\u0027)"
+    },
+    {
+        "method":  "addFile",
+        "parameters":  [
+                           "targetObjectUuid",
+                           "file",
+                           "attrCode"
+                       ],
+        "types":  [
+                      "String",
+                      "File",
+                      "String"
+                  ],
+        "description":  "Добавление файла к объекту (метод rest api \u0027add-file\u0027)"
+    },
+    {
+        "method":  "addFile",
+        "parameters":  [
+                           "targetObjectUuid",
+                           "files"
+                       ],
+        "types":  [
+                      "String",
+                      "List"
+                  ],
+        "description":  "Добавление файлов к объекту (метод rest api \u0027add-file\u0027)"
+    },
+    {
+        "method":  "addFile",
+        "parameters":  [
+                           "targetObjectUuid",
+                           "files",
+                           "attrCode"
+                       ],
+        "types":  [
+                      "String",
+                      "List",
+                      "String"
+                  ],
+        "description":  "Добавление файлов к объекту (метод rest api \u0027add-file\u0027)"
+    },
+    {
+        "method":  "addFile",
+        "parameters":  [
+                           "targetObjectUuid",
+                           "fileBytes",
+                           "fileName"
+                       ],
+        "types":  [
+                      "String",
+                      "byte[]",
+                      "String"
+                  ],
+        "description":  "Добавление файлов к объекту (метод rest api \u0027add-file\u0027) contentType будет указан как plain text"
+    },
+    {
+        "method":  "addFile",
+        "parameters":  [
+                           "targetObjectUuid",
+                           "fileBytes",
+                           "fileName",
+                           "attrCode"
+                       ],
+        "types":  [
+                      "String",
+                      "byte[]",
+                      "String",
+                      "String"
+                  ],
+        "description":  "Добавление файлов к объекту (метод rest api \u0027add-file\u0027)"
+    },
+    {
+        "method":  "createExcl",
+        "parameters":  [
+                           "serviceTimeUuid",
+                           "exclusionDate"
+                       ],
+        "types":  [
+                      "String",
+                      "Date"
+                  ],
+        "description":  "Создание исключения в указанном классе обслуживания"
+    },
+    {
+        "method":  "createExcl",
+        "parameters":  [
+                           "serviceTimeUuid",
+                           "exclusionDate",
+                           "startTime",
+                           "endTime"
+                       ],
+        "types":  [
+                      "String",
+                      "Date",
+                      "Long",
+                      "Long"
+                  ],
+        "description":  "Создание исключения в указанном классе обслуживания"
+    },
+    {
+        "method":  "createM2M",
+        "parameters":  [
+                           "metaClassCode",
+                           "attributes"
+                       ],
+        "types":  [
+                      "String",
+                      "Map"
+                  ],
+        "description":  "Создание объекта для машинного взаимодействия"
+    },
+    {
+        "method":  "createM2M",
+        "parameters":  [
+                           "metaClassCode",
+                           "attributes",
+                           "returnAttrs"
+                       ],
+        "types":  [
+                      "String",
+                      "Map",
+                      "List"
+                  ],
+        "description":  "Создание объекта для машинного взаимодействия"
+    },
+    {
+        "method":  "createM2MMultiple",
+        "parameters":  [
+                           "objects"
+                       ],
+        "types":  [
+                      "List"
+                  ],
+        "description":  "Создание множества объектов для машинного взаимодействия"
+    },
+    {
+        "method":  "delete",
+        "parameters":  [
+                           "objectUuid"
+                       ],
+        "types":  [
+                      "String"
+                  ],
+        "description":  "Удаление объекта"
+    },
+    {
+        "method":  "edit",
+        "parameters":  [
+                           "objectUuid",
+                           "attributes"
+                       ],
+        "types":  [
+                      "String",
+                      "Map"
+                  ],
+        "description":  "Редактирование объекта"
+    },
+    {
+        "method":  "editExcl",
+        "parameters":  [
+                           "serviceTimeExclusion",
+                           "startTime",
+                           "endTime"
+                       ],
+        "types":  [
+                      "String",
+                      "Long",
+                      "Long"
+                  ],
+        "description":  "Редактирование периода исключения для заданного исключения класса обслуживания"
+    },
+    {
+        "method":  "editM2M",
+        "parameters":  [
+                           "objectUuid",
+                           "attributes"
+                       ],
+        "types":  [
+                      "String",
+                      "Map"
+                  ],
+        "description":  "Редактирование (для машинного взаимодействия)"
+    },
+    {
+        "method":  "editM2M",
+        "parameters":  [
+                           "objectUuid",
+                           "attributes",
+                           "returnAttrs"
+                       ],
+        "types":  [
+                      "String",
+                      "Map",
+                      "List"
+                  ],
+        "description":  "Редактирование (для машинного взаимодействия)"
+    },
+    {
+        "method":  "exec",
+        "parameters":  [
+                           "scriptText",
+                           "readTimeout"
+                       ],
+        "types":  [
+                      "String",
+                      "Long"
+                  ],
+        "description":  "Выполнение скрипта"
+    },
+    {
+        "method":  "exec",
+        "parameters":  [
+                           "scriptText"
+                       ],
+        "types":  [
+                      "String"
+                  ],
+        "description":  "Выполнение скрипта"
+    },
+    {
+        "method":  "get",
+        "parameters":  [
+                           "objectUuid"
+                       ],
+        "types":  [
+                      "String"
+                  ],
+        "description":  "Получение информации об объекте"
+    },
+    {
+        "method":  "get",
+        "parameters":  [
+                           "objectUuid",
+                           "returnAttrs"
+                       ],
+        "types":  [
+                      "String",
+                      "List"
+                  ],
+        "description":  "Получение информации об объекте"
+    },
+    {
+        "method":  "getFile",
+        "parameters":  [
+                           "fileUuid"
+                       ],
+        "types":  [
+                      "String"
+                  ],
+        "description":  "Получение контента файла по его UUID"
+    },
+    {
+        "method":  "find",
+        "parameters":  [
+                           "metaClassCode",
+                           "searchAttrs"
+                       ],
+        "types":  [
+                      "String",
+                      "Map"
+                  ],
+        "description":  "Поиск бизнес объектов в системе"
+    },
+    {
+        "method":  "find",
+        "parameters":  [
+                           "metaClassCode",
+                           "searchAttrs",
+                           "returnAttrs"
+                       ],
+        "types":  [
+                      "String",
+                      "Map",
+                      "List"
+                  ],
+        "description":  "Поиск бизнес объектов в системе"
+    },
+    {
+        "method":  "find",
+        "parameters":  [
+                           "metaClassCode",
+                           "searchAttrs",
+                           "returnAttrs",
+                           "offset",
+                           "limit"
+                       ],
+        "types":  [
+                      "String",
+                      "Map",
+                      "List",
+                      "Long",
+                      "Long"
+                  ],
+        "description":  "Поиск бизнес объектов в системе"
+    },
+    {
+        "method":  "execPost",
+        "parameters":  [
+                           "httpEntity",
+                           "methodName",
+                           "params",
+                           "responseMapper"
+                       ],
+        "types":  [
+                      "HttpEntity",
+                      "String",
+                      "String",
+                      "Function"
+                  ],
+        "description":  "Выполнение функции модуля через POST запрос"
+    },
+    {
+        "method":  "execPost",
+        "parameters":  [
+                           "httpEntity",
+                           "methodName",
+                           "params",
+                           "additionalUrlParams",
+                           "responseMapper"
+                       ],
+        "types":  [
+                      "HttpEntity",
+                      "String",
+                      "String",
+                      "Map",
+                      "Function"
+                  ],
+        "description":  "Выполнение функции модуля через POST запрос"
+    },
+    {
+        "method":  "execGet",
+        "parameters":  [
+                           "methodName",
+                           "params",
+                           "responseMapper"
+                       ],
+        "types":  [
+                      "String",
+                      "String",
+                      "Function"
+                  ],
+        "description":  "Выполнение функции модуля через GET запрос"
+    },
+    {
+        "method":  "execGet",
+        "parameters":  [
+                           "methodName",
+                           "params",
+                           "additionalUrlParams",
+                           "responseMapper"
+                       ],
+        "types":  [
+                      "String",
+                      "String",
+                      "Map",
+                      "Function"
+                  ],
+        "description":  "Выполнение функции модуля через GET запрос"
+    },
+    {
+        "method":  "version",
+        "parameters":  [
+
+                       ],
+        "types":  [
+
+                  ],
+        "description":  "Получить версию приложения инсталляции"
+    },
+    {
+        "method":  "groovyVersion",
+        "parameters":  [
+
+                       ],
+        "types":  [
+
+                  ],
+        "description":  "Получить версию groovy инсталляции"
+    },
+    {
+        "method":  "jpdaInfo",
+        "parameters":  [
+
+                       ],
+        "types":  [
+
+                  ],
+        "description":  "Получить ip инсталляции (наверное)"
+    },
+    {
+        "method":  "metainfo",
+        "parameters":  [
+                           "readTimeout"
+                       ],
+        "types":  [
+                      "Long"
+                  ],
+        "description":  "Получить метаинформацию с инсталляции"
+    },
+    {
+        "method":  "metainfo",
+        "parameters":  [
+
+                       ],
+        "types":  [
+
+                  ],
+        "description":  "Получить метаинформацию с инсталляции"
+    },
+    {
+        "method":  "uploadMetainfo",
+        "parameters":  [
+                           "xmlFileContent",
+                           "readTimeout"
+                       ],
+        "types":  [
+                      "String",
+                      "Long"
+                  ],
+        "description":  "Загрузить метаинформацию"
+    },
+    {
+        "method":  "getAccessKey",
+        "parameters":  [
+                           "login",
+                           "password",
+                           "livetime"
+                       ],
+        "types":  [
+                      "String",
+                      "String",
+                      "Integer"
+                  ],
+        "description":  "Получение ключа для по логину и паролю. Если у коннектора нет ключа - установит пришедший. Если у вас есть nginx, то он по умолчанию обрезает используемые в запросе хедеры, вам нужно будет настроить параметр underscores_in_headers"
+    },
+    {
+        "method":  "getScripts",
+        "parameters":  [
+                           "readTimeout"
+                       ],
+        "types":  [
+                      "Long"
+                  ],
+        "description":  "Получить скрипты из инсталляции"
+    },
+    {
+        "method":  "getScripts",
+        "parameters":  [
+
+                       ],
+        "types":  [
+
+                  ],
+        "description":  "Получить скрипты из инсталляции"
+    },
+    {
+        "method":  "pushScripts",
+        "parameters":  [
+                           "archive"
+                       ],
+        "types":  [
+                      "byte[]"
+                  ],
+        "description":  "Отправить скрипты на загрузку в инсталляцию"
+    },
+    {
+        "method":  "pushScripts",
+        "parameters":  [
+                           "archive",
+                           "readTimeout"
+                       ],
+        "types":  [
+                      "byte[]",
+                      "Long"
+                  ],
+        "description":  "Отправить скрипты на загрузку в инсталляцию"
+    },
+    {
+        "method":  "getScriptsStatus",
+        "parameters":  [
+                           "readTimeout"
+                       ],
+        "types":  [
+                      "Long"
+                  ],
+        "description":  "Получить текущие чексуммы инсталляции"
+    },
+    {
+        "method":  "getScriptsStatus",
+        "parameters":  [
+
+                       ],
+        "types":  [
+
+                  ],
+        "description":  "Получить текущие чексуммы инсталляции"
+    }
+]
