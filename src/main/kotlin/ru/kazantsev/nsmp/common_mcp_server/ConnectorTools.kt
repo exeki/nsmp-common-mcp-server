@@ -1,4 +1,4 @@
-﻿package ru.kazantsev.nsmp.common_mcp_server
+package ru.kazantsev.nsmp.common_mcp_server
 
 import com.fasterxml.jackson.databind.JsonNode
 import org.apache.hc.core5.http.ClassicHttpResponse
@@ -7,6 +7,7 @@ import org.apache.hc.core5.http.HttpEntity
 import org.apache.hc.core5.http.io.entity.EntityUtils
 import org.apache.hc.core5.http.io.entity.StringEntity
 import ru.kazantsev.nsmp.basic_api_connector.Connector
+import org.slf4j.LoggerFactory
 import java.io.File
 import java.lang.reflect.Method
 import java.lang.reflect.ParameterizedType
@@ -15,7 +16,9 @@ import java.util.Base64
 import java.util.Date
 import java.util.function.Function
 
-class ConnectorTools(private val connector: () -> Connector) {
+class ConnectorTools(internal val connectorProvider: () -> Connector) {
+    private val log = LoggerFactory.getLogger(ConnectorTools::class.java)
+
 
     data class Tool(val name: String, val method: Method,
                     val parameters: List<String>, val description: String)
@@ -111,7 +114,7 @@ class ConnectorTools(private val connector: () -> Connector) {
             convert(arguments[p], tool.method.genericParameterTypes[i])
         }.toTypedArray()
         return try {
-            val result = tool.method.invoke(connector(), *args)
+            val result = tool.method.invoke(connectorProvider(), *args)
             mapOf("content" to listOf(mapOf("type" to "text", "text" to json.writeValueAsString(result))), "isError" to false)
         } catch (e: Exception) {
             // Connector exceptions can contain URLs with accessKey and request bodies.

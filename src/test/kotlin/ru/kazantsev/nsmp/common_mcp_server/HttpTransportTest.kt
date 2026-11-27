@@ -9,6 +9,8 @@ import io.modelcontextprotocol.kotlin.sdk.types.TextContent
 
 import ru.kazantsev.nsmp.basic_api_connector.Connector
 import ru.kazantsev.nsmp.basic_api_connector.ConnectorParams
+import ru.kazantsev.nsmp.common_mcp_server.server.HttpSettings
+import ru.kazantsev.nsmp.common_mcp_server.server.createMcpServer
 import java.net.URI
 import java.net.http.HttpClient
 import java.net.http.HttpRequest
@@ -25,6 +27,8 @@ class HttpTransportTest {
             RunningMcp {
                 opened.incrementAndGet()
                 val connector = object : Connector(ConnectorParams("test", "https", "example.test", "test-key", false)), AutoCloseable {
+                    override fun version(): String = "test-version"
+                    override fun get(objectUuid: String): HashMap<String, Any> = hashMapOf("UUID" to objectUuid)
                     override fun close() = client.close()
                 }
                 createMcpServer(ConnectorTools { connector }) { connector.close(); closed.incrementAndGet() }
@@ -37,6 +41,12 @@ class HttpTransportTest {
                                 val result = client.callTool("getHost", emptyMap())
                                 assertFalse(result.isError == true)
                                 assertEquals("example.test", json.readTree((result.content.single() as TextContent).text).asText())
+                                val version = client.callTool("version", emptyMap())
+                                assertFalse(version.isError == true)
+                                assertEquals("test-version", json.readTree((version.content.single() as TextContent).text).asText())
+                                val get = client.callTool("get__String", mapOf("objectUuid" to JsonPrimitive("object-123")))
+                                assertFalse(get.isError == true)
+                                assertEquals("object-123", json.readTree((get.content.single() as TextContent).text)["UUID"].asText())
                                 val invalid = client.callTool("create", mapOf("metaClassCode" to JsonPrimitive(7)))
                                 assertTrue(invalid.isError == true)
                             }

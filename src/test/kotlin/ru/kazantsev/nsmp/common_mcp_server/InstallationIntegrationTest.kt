@@ -6,6 +6,7 @@ import ru.kazantsev.nsmp.basic_api_connector.ConnectorParams
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import io.modelcontextprotocol.kotlin.sdk.types.TextContent
+import ru.kazantsev.nsmp.common_mcp_server.server.createMcpServer
 import kotlin.test.*
 
 @Tag("integration")

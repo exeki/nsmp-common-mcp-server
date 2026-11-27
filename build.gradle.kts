@@ -2,6 +2,7 @@ import java.time.Duration
 
 plugins {
     kotlin("jvm") version "2.4.21"
+    kotlin("plugin.serialization") version "2.4.21"
     application
 }
 
@@ -28,6 +29,7 @@ dependencies {
     implementation("ru.kazantsev.nsmp:basic_api_connector:1.9.6")
     implementation("io.ktor:ktor-server-cio:$ktorVersion")
     implementation("io.ktor:ktor-server-status-pages:$ktorVersion")
+    implementation("io.ktor:ktor-server-call-logging:$ktorVersion")
     testImplementation("io.ktor:ktor-client-cio:$ktorVersion")
     implementation("io.modelcontextprotocol:kotlin-sdk-server:${mcpVersion}")
     testImplementation("io.modelcontextprotocol:kotlin-sdk-client:${mcpVersion}")

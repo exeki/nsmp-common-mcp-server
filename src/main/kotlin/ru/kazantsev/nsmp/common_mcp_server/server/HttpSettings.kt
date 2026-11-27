@@ -1,6 +1,7 @@
-package ru.kazantsev.nsmp.common_mcp_server
+package ru.kazantsev.nsmp.common_mcp_server.server
 
 import io.ktor.server.config.ApplicationConfig
+import org.slf4j.LoggerFactory
 
 data class HttpSettings(
     val token: String,
@@ -12,6 +13,8 @@ data class HttpSettings(
         require(sessionIdleMinutes > 0 && maxSessions > 0)
     }
     companion object {
+        private val log = LoggerFactory.getLogger(HttpSettings::class.java)
+
         fun from(config: ApplicationConfig) = HttpSettings(
             token = config.property("mcp.authToken").getString(),
             sessionIdleMinutes = config.property("mcp.sessionIdleMinutes").getString().toInt(),

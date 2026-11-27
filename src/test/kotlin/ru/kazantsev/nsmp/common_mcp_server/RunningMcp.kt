@@ -11,7 +11,7 @@ import io.modelcontextprotocol.kotlin.sdk.client.StreamableHttpClientTransport
 import io.modelcontextprotocol.kotlin.sdk.server.Server
 import io.modelcontextprotocol.kotlin.sdk.types.Implementation
 import kotlinx.coroutines.runBlocking
-import ru.kazantsev.nsmp.common_mcp_server.HttpSettings
+import ru.kazantsev.nsmp.common_mcp_server.server.HttpSettings
 import ru.kazantsev.nsmp.common_mcp_server.mcpModule
 
 const val TEST_TOKEN = "test-only-token-for-http-transport-123456789"

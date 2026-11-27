@@ -3,7 +3,6 @@ package ru.kazantsev.nsmp.common_mcp_server
 import io.ktor.server.cio.EngineMain
 import io.ktor.server.config.ApplicationConfig
 import org.slf4j.LoggerFactory
-import ru.kazantsev.nsmp.basic_api_connector.Connector
 import ru.kazantsev.nsmp.basic_api_connector.ConnectorParams
 import kotlin.system.exitProcess
 
@@ -32,6 +31,7 @@ class Application {
         @JvmStatic
         fun main(args: Array<String>) {
             try {
+                log.info("Starting NSMP MCP server")
                 EngineMain.main(args)
             } catch (e: Exception) {
                 // Configuration/connector exceptions may contain credentials.

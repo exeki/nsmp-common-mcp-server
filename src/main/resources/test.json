@@ -1,0 +1,35 @@
+{
+  "type": "function",
+  "name": "create_user",
+  "description": "Create a user",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string"
+      },
+      "age": {
+        "type": "integer"
+      },
+      "balance": {
+        "type": "number"
+      },
+      "active": {
+        "type": "boolean"
+      },
+      "tags": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "role": {
+        "type": "string",
+        "enum": ["admin", "user", "guest"]
+      }
+    },
+    "required": ["name", "age", "balance", "active", "tags", "role"],
+    "additionalProperties": false
+  },
+  "strict": true
+}
